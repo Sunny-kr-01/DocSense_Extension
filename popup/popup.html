@@ -28,6 +28,83 @@
             margin-bottom: 18px;
         }
 
+        .provider-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .provider-options {
+            display: grid;
+            grid-template-columns: repeat(4, 46px);
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .provider-button {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            padding: 4px;
+            margin: 0;
+            border: 1px solid #4b5563;
+            border-radius: 50%;
+            background: #f9fafb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .provider-button:hover {
+            background: #ffffff;
+            transform: translateY(-1px) scale(1.04);
+        }
+
+        .provider-button[aria-pressed="true"] {
+            border: 3px solid #ffffff;
+            background: #ffffff;
+            box-shadow:
+                0 0 0 3px #7c3aed,
+                0 0 15px 4px rgba(167, 139, 250, 0.75);
+            transform: scale(1.06);
+        }
+
+        .provider-button:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 6px;
+        }
+
+        .provider-logo {
+            width: 34px;
+            height: 34px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .provider-name {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .provider-note {
+            margin: -4px 0 14px;
+            color: #d1d5db;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
         input,
         select {
             width: 100%;
@@ -145,56 +222,49 @@
 
     <div class="subtitle">
 
-        Docsense currently uses Google's Gemini API.
-        Generate a free API key and paste it below.
+        Choose an AI provider and configure its model and API key.
 
     </div>
 
-    <input type="password" id="apiKeyInput" placeholder="Enter Gemini API Key" />
+    <span class="provider-label">AI provider</span>
+    <div class="provider-options" role="group" aria-label="AI provider">
+        <button class="provider-button" type="button" data-provider="gemini" aria-label="Gemini" title="Gemini" aria-pressed="false">
+            <img class="provider-logo" src="https://tse4.mm.bing.net/th/id/OIP.umfUzNjKLT1bMF25L3QPoAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="" />
+            <span class="provider-name">Gemini</span>
+        </button>
+        <button class="provider-button" type="button" data-provider="openai" aria-label="ChatGPT" title="ChatGPT" aria-pressed="true">
+            <img class="provider-logo" src="https://img.icons8.com/ios11/1200/chatgpt.jpg" alt="" />
+            <span class="provider-name">ChatGPT</span>
+        </button>
+        <button class="provider-button" type="button" data-provider="groq" aria-label="Groq" title="Groq" aria-pressed="false">
+            <img class="provider-logo" src="https://images.seeklogo.com/logo-png/60/1/groq-icon-logo-png_seeklogo-605779.png" alt="" />
+            <span class="provider-name">Groq</span>
+        </button>
+        <button class="provider-button" type="button" data-provider="anthropic" aria-label="Claude" title="Claude" aria-pressed="false">
+            <img class="provider-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Claude-ai-icon.svg/3840px-Claude-ai-icon.svg.png" alt="" />
+            <span class="provider-name">Claude</span>
+        </button>
+    </div>
 
-    <select id="modelSelect">
+    <p class="provider-note">
+        Docsense sends requests to the selected provider. Use that provider's own API key.
+    </p>
 
-        <option value="gemini-2.5-flash">
-            Gemini 2.5 Flash
-        </option>
+    <input type="password" id="apiKeyInput" placeholder="Enter API Key" />
 
-        <option value="gemini-2.5-pro">
-            Gemini 2.5 Pro
-        </option>
+    <select id="modelSelect" aria-label="AI model"></select>
 
-        <option value="gemini-3.5-flash">
-            Gemini 3.5 Flash
-        </option>
-
-        <option value="gemini-3.5-flash-lite" selected>
-            Gemini 3.5 Flash-Lite
-        </option>
-
-        <option value="gemini-3.6-flash">
-            Gemini 3.6 Flash
-        </option>
-
-        <option value="gemini-3.1-pro-preview">
-            Gemini 3.1 Pro Preview
-        </option> 
-
-        <option value="custom">
-            Custom Model...
-        </option>
-
-    </select>
-
-    <input type="text" id="customModelInput" placeholder="Enter Gemini model name" style="display: none;" />
+    <input type="text" id="customModelInput" placeholder="Enter model name" style="display: none;" />
 
     <button id="getApiKeyButton" class="secondary-button">
 
-        Get Gemini API Key
+        Get API Key
 
     </button>
 
     <button id="saveButton">
 
-        Save Gemini API Key
+        Save Provider Settings
 
     </button>
 
