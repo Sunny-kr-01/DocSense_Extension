@@ -1,88 +1,117 @@
-# DocsenseAI
+# DocSenseAI
 
-AI-powered documentation assistant for developers.
+**Your AI-powered documentation assistant for developers.**
 
-Docsense AI helps you understand technical documentation faster by providing contextual explanations, section summaries, code explanations, and page-aware AI search directly inside documentation websites.
+DocSenseAI helps you understand technical documentation faster without leaving the page. Explore APIs, understand complex concepts, get code explanations, and ask questions about documentation with contextual AI assistance directly inside your browser.
 
 ## Features
 
-* Explain documentation sections with one click
-* Explain selected text
-* Ask questions about the current documentation page
-* Jump directly to relevant sections
-* Context-aware responses based on page content
-* Markdown-rendered AI responses
-* Works across popular documentation websites
+- **Multiple AI Providers** — Choose between Gemini, ChatGPT, Groq, and Claude. Select the provider and model that best suit your needs.
+- **Ask Questions About Documentation** — Ask questions about the current documentation page and get context-aware answers.
+- **Contextual AI Explanations** — Understand technical concepts using relevant content from the documentation you're viewing.
+- **One-Click Section Explanations** — Get explanations of documentation sections without manually copying content.
+- **Explain Selected Text** — Select text to get AI-powered explanations of unfamiliar concepts.
+- **Code Explanations** — Understand code examples with clear, context-aware explanations.
+- **Documentation Search Assistant** — Find relevant sections based on what you're looking for and jump directly to them.
+- **Custom Prompt** — Provide your own instructions to explain, summarize, clarify, or analyze documentation according to your needs.
+- **Cheat Mode** — Switch to a minimal interface with a small selection dot for quick, concise AI responses based on selected text.
+- **Markdown and Math Rendering** — Read formatted AI responses with Markdown and KaTeX-rendered mathematical expressions.
+- **Expandable and Maximizable Popups** — Enlarge explanation windows for easier reading while keeping the original documentation page accessible.
 
 ## Supported Sites
 
-* MDN Web Docs
-* Node.js Documentation
-* npm Documentation
-* Express Documentation
-* Discord.js Documentation
-* Other documentation websites
+DocSenseAI is designed to work across documentation websites, including:
+
+- MDN Web Docs
+- Node.js Documentation
+- npm Documentation
+- Express Documentation
+- Discord.js Documentation
+- Other documentation websites
 
 ## Setup
 
-### 1. Choose a provider in the popup
+### 1. Choose an AI provider
 
-The popup provides model and API-key settings for Gemini, ChatGPT, Groq, and Claude. Use **Get API Key** to open the selected provider's key page, then save that provider's settings.
-On a fresh install, ChatGPT with GPT-6 Luna is selected by default. Existing saved provider and model preferences are kept.
+Open the DocSenseAI popup and choose your preferred provider:
 
-### 2. Load Extension
+- Gemini
+- ChatGPT
+- Groq
+- Claude
 
-1. Open Chrome
-2. Navigate to `chrome://extensions`
-3. Enable Developer Mode
-4. Click **Load Unpacked**
-5. Select the extension folder
+Click **Get API Key** to open the selected provider's API-key page. Generate a key and paste it into the extension.
 
-### 3. Configure Docsense
+Each provider requires its own API key.
 
-1. Open the Docsense popup
-2. Select an AI provider and model
-3. Paste that provider's API key
-4. Click **Save [provider] Settings** (the button name reflects your selection)
-5. Click **Activate Docsense**
+### 2. Configure DocSenseAI
 
-Requests use the selected provider and model. Each provider requires its own API key. After updating or reloading the extension, refresh documentation tabs that already had Docsense activated.
+1. Open the DocSenseAI popup.
+2. Select an AI provider and model.
+3. Paste the API key for that provider.
+4. Click **Save [provider] Settings** (the button name reflects your selected provider).
+5. Click **Activate DocSenseAI** on the page where you want to use it.
 
-## How To Use
+Requests use the selected provider and model. Your saved provider and model preferences are retained. After updating or reloading the extension, refresh documentation tabs that already had DocSenseAI activated, then activate it again.
 
-### Search Assistant
+### 3. Load the extension manually (if installing from source)
 
-Click the floating Docsense button and ask questions about the current page.
+1. Open Chrome.
+2. Navigate to `chrome://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the DocSenseAI extension folder.
 
-### Explain Section
+## How to Use
 
-Click the Docsense icon beside a heading to get an explanation.
+### Ask Questions About a Page
 
-### Explain Selection
+Open the floating DocSenseAI search assistant and ask questions about the current page.
 
-Enable selection mode and highlight any text to get an explanation.
+### Explain a Section
+
+Click the DocSenseAI button beside a heading to get an explanation of that section.
+
+### Explain Selected Text
+
+Enable Selection Mode, highlight the text you want to understand, and use the available actions to explain it or ask a question about it. DocSenseAI uses the selected content and available page context to help form its response.
+
+### Explain Code
+
+Use the explanation button available with supported code blocks to understand code examples in context.
+
+### Use Custom Prompt
+
+Enter your own instructions to guide how DocSenseAI explains, summarizes, clarifies, or analyzes the selected documentation content.
+
+### Use Cheat Mode
+
+1. Toggle **Cheat Mode** on in the DocSenseAI popup.
+2. Select the text you want help with.
+3. Click the small dot that appears beside your selection.
+4. DocSenseAI displays a concise response.
+
+Cheat Mode is intended for educational use, practice, and learning. Use it responsibly and follow the rules of any assessment or examination.
+
+## AI Providers and API Keys
+
+DocSenseAI supports Gemini, ChatGPT, Groq, and Claude. You must provide your own API key for the provider you choose. DocSenseAI does not provide API keys or cover API usage costs.
+
+API keys are stored locally in the browser. Prompts and relevant documentation content are sent to the AI provider selected in the popup to generate responses. Review the selected provider's terms and privacy policy before using its API.
 
 ## Tech Stack
 
-* JavaScript
-* Chrome Extension Manifest V3
-* Gemini, ChatGPT, Groq, and Claude APIs
-* Marked.js
-* KaTeX
-
-
-## IMPORTANT
-
-Docsense AI does not provide an API key.
-Users must use their own API keys. Keys are stored locally, and request prompts and relevant documentation content are sent to the provider selected in the popup.
-
+- JavaScript
+- Chrome Extension Manifest V3
+- Gemini, ChatGPT, Groq, and Claude APIs
+- Marked.js
+- KaTeX
 
 ## Roadmap
 
-* Better section matching
-* Multi-model support
-* Improved search ranking
-* Support for more documentation websites
+- Better section matching
+- Improved search ranking
+- Support for more documentation websites
 
 ## License
 
